@@ -111,8 +111,9 @@ class Suite:
     def check_discovery(self):
         print("== 步骤 0：发现文档 ==")
         s, disc = self.get("/.well-known/ath.json")
-        ok = s == 200 and disc.get("ath_version") == "0.1"
-        self.check("发现文档 200 且版本 0.1", ok,
+        # 版本断言随网关升级同步: 0.2 = Ed25519 令牌签名 + SQLite 状态外置(网关 f719c42)
+        ok = s == 200 and disc.get("ath_version") == "0.2"
+        self.check("发现文档 200 且版本 0.2", ok,
                    "" if ok else f"status={s}")
 
     def check_handshake_init(self):

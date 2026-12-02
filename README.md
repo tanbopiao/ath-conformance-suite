@@ -27,7 +27,7 @@ ATH_CLIENT_ID=xxx ATH_CLIENT_SECRET=xxx ATH_CLIENT_DID=did:ath:xxx \
 
 | 检查项 | ATH 1.0 步骤 | 验证内容 |
 | --- | --- | --- |
-| 发现文档 200 且版本 0.1 | 步骤 0 | `/.well-known/ath.json` 可发现、版本正确 |
+| 发现文档 200 且版本 0.2 | 步骤 0 | `/.well-known/ath.json` 可发现、版本正确 |
 | 握手响应 200 | 步骤 1-2 | `handshake/init` 返回握手会话 |
 | 服务端 DID 与 nonce B | 步骤 1-2 | 双向身份验证的服务端侧材料 |
 | 身份验证通过 | 步骤 3-4 | HMAC-SHA256 身份证明校验 |
