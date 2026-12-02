@@ -5,6 +5,9 @@
 对任意实现 ATH 1.0（schema 0.1）九步可信握手的网关做端到端一致性验证：
 发现文档 → 九步握手 → 三方权限交集 → 令牌颁发与访问 → 吊销 → 预授权防伪。
 
+令牌颁发主动携带客户端绑定证明（client_id + client_proof），防凭泄露的
+request_id 截取令牌；不要求绑定的网关忽略多余字段，双向兼容。
+
 兼容两种网关形态：
 - 基础形态：步骤 7-8 用户确认无需确认证明；
 - 增强形态：网关要求 confirmation_proof（HMAC-SHA256），此时需在配置中提供
@@ -169,7 +172,13 @@ class Suite:
         self.check("越权项被拦截", "secret:root" not in final)
 
         print("== 步骤 9：颁发令牌 ==")
-        s, tr = self.post("/ath/token", {"request_id": request_id})
+        # 令牌颁发主动携带客户端绑定证明 (client_id + client_proof):
+        # 防止凭泄露的 request_id 截取令牌; 不要求绑定的网关会忽略多余字段, 双向兼容
+        proof = hmac.new(self.creds["client_secret"].encode(),
+                         f"token:{request_id}".encode(), hashlib.sha256).hexdigest()
+        s, tr = self.post("/ath/token", {"request_id": request_id,
+                                         "client_id": self.creds["client_id"],
+                                         "client_proof": proof})
         token = tr.get("access_token", "")
         self.check("令牌颁发 200", s == 200 and token.startswith("ath_"))
         return token if token.startswith("ath_") else None
