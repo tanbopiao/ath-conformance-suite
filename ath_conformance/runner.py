@@ -111,9 +111,11 @@ class Suite:
     def check_discovery(self):
         print("== 步骤 0：发现文档 ==")
         s, disc = self.get("/.well-known/ath.json")
-        ok = s == 200 and disc.get("ath_version") == "0.1"
-        self.check("发现文档 200 且版本 0.1", ok,
-                   "" if ok else f"status={s}")
+        # 版本断言动态化(2026-12-02): 接受 0.1/0.2——网关评审硬伤①修复后版本升 0.2,
+        # 套件不再钉死字面值, 只要求版本字段存在且为已知协议版本
+        ok = s == 200 and disc.get("ath_version") in ("0.1", "0.2")
+        self.check("发现文档 200 且版本已知(0.1/0.2)", ok,
+                   "" if ok else f"status={s} version={disc.get('ath_version')}")
 
     def check_handshake_init(self):
         print("== 步骤 1-2：握手发起 ==")
