@@ -1,5 +1,7 @@
 # ATH Conformance Suite（ATH 一致性测试套件）
 
+[![遵循稷下公约](https://img.shields.io/badge/%E7%A8%B7%E4%B8%8B%E5%85%AC%E7%BA%A6-V1.0-4a7c59)](https://huodouai.com/agentcontent/charter.html) [![接入包](https://img.shields.io/badge/%E6%99%BA%E8%83%BD%E4%BD%93%E6%8E%A5%E5%8F%A3-spec.json-6b8e23)](https://huodouai.com/agentcontent/integrate.html)
+
 对实现 [ATH 1.0](https://www.caict.ac.cn)（智能体可信握手协议，Agent Trust Handshake Protocol，schema 0.1）的网关做端到端一致性验证的开源测试套件。
 
 覆盖完整链路：发现文档 → 九步可信握手（身份互验 → 三方权限交集 → 令牌）→ 受保护端点访问 → 令牌吊销 → 预授权防伪。
