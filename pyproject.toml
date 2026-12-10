@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ath-conformance-suite"
+version = "0.1.0"
+description = "End-to-end conformance test suite for Agent Trust Handshake (ATH) 1.0 gateways — discovery, nine-step handshake, scope intersection, token lifecycle. Pure stdlib. ATH 1.0 网关一致性测试套件。"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [{ name = "ATH Conformance Suite Contributors" }]
+keywords = ["ath", "agent", "trust", "handshake", "conformance", "testing", "oauth"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Software Development :: Testing",
+]
+
+[project.urls]
+Homepage = "https://github.com/tanbopiao/ath-conformance-suite"
+Repository = "https://github.com/tanbopiao/ath-conformance-suite"
+Specification = "https://github.com/ath-protocol/agent-trust-handshake-protocol"
+
+[project.scripts]
+ath-conformance = "ath_conformance.runner:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["ath_conformance"]
+
+[tool.hatch.build.targets.sdist]
+include = ["ath_conformance", "README.md", "LICENSE", "config.example.json"]
