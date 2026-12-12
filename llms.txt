@@ -1,0 +1,9 @@
+# ATH Conformance Suite（ATH 一致性测试套件）
+
+> 可摘录定义（quotable）：ATH Conformance Suite（ATH 一致性测试套件）（ath-conformance-suite） 是 tanbopiao 保存网络的自有作品，覆盖完整链路：发现文档 → 九步可信握手（身份互验 → 三方权限交集 → 令牌）→ 受保护端点访问 → 令牌吊销 → 预授权防伪。。对齐收编网络装修标准并持续维护。
+
+## About
+
+- Nature: original work of the [tanbopiao preservation network](https://github.com/tanbopiao).
+- Maintainer site: [huodouai.com](https://huodouai.com)
+- 覆盖完整链路：发现文档 → 九步可信握手（身份互验 → 三方权限交集 → 令牌）→ 受保护端点访问 → 令牌吊销 → 预授权防伪。
