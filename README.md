@@ -26,6 +26,20 @@ ATH_CLIENT_ID=xxx ATH_CLIENT_SECRET=xxx ATH_CLIENT_DID=did:ath:xxx \
 
 全部通过退出码为 `0`，任一失败为 `1`，可直接接入 CI。
 
+
+## Agent 一键接入
+
+给智能体/Agent 用的最短路径：
+
+```bash
+# 1. 安装
+pip install ath-conformance-suite
+
+# 3. 验证（从源码克隆本仓后）
+# 见 README 快速开始
+```
+
+完整自装手册（环境确认 → 安装 → 接入方式 → 验证 → 常见问题）见 **[docs/agent-setup.md](docs/agent-setup.md)**；何时用哪个组件见根目录 `SKILL.md`。
 ## 检查项与协议步骤对照
 
 | 检查项 | ATH 1.0 步骤 | 验证内容 |
