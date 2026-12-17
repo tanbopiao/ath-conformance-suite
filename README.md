@@ -35,7 +35,7 @@ ATH_CLIENT_ID=xxx ATH_CLIENT_SECRET=xxx ATH_CLIENT_DID=did:ath:xxx \
 # 1. 安装
 pip install ath-conformance-suite
 
-# 3. 验证（从源码克隆本仓后）
+# 2. 验证（从源码克隆本仓后）
 # 见 README 快速开始
 ```
 
